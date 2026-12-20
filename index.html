@@ -2,311 +2,148 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Habesha Games</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Habesha Ludo</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- background:#090909;
- color:white;
- font-family:Arial,sans-serif;
-}
-header{
- background:#151515;
- padding:22px 12px;
- text-align:center;
- border-bottom:2px solid #d6a637;
-}
-.logo{
- color:#e9bb52;
- font-size:28px;
- font-weight:bold;
-}
-.subtitle{color:#aaa;font-size:12px;margin-top:7px}
-.balance{
- margin:18px;
- padding:16px;
- background:#191919;
- border:1px solid #b68a2d;
- border-radius:12px;
- text-align:center;
- color:#f4cc69;
- font-size:18px;
-}
-h2{text-align:center;color:#e9bb52}
-.games{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:14px;
- padding:15px;
-}
-.card{
- background:#191919;
- border:1px solid #795d25;
- border-radius:14px;
- padding:22px 10px;
- text-align:center;
-}
-.icon{font-size:43px}
-.card h3{color:#f0c65e}
-button{
- background:#d4a536;
- border:0;
- color:#111;
- font-weight:bold;
- padding:13px 18px;
- border-radius:9px;
- cursor:pointer;
-}
-.card button{width:100%}
-#gameArea{
- display:none;
- margin:15px;
- padding:18px;
- background:#171717;
- border:1px solid #d4a536;
- border-radius:14px;
- text-align:center;
-}
-.back{
- background:#333;
- color:white;
- margin-bottom:15px;
-}
-#board{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- max-width:300px;
- margin:20px auto;
- gap:5px;
-}
-.cell{
- height:90px;
- background:#292929;
- border:1px solid #b68a2d;
- border-radius:8px;
- color:#eac45e;
- font-size:38px;
- display:flex;
- align-items:center;
- justify-content:center;
-}
-#chessBoard{
- display:grid;
- grid-template-columns:repeat(8,1fr);
- max-width:360px;
- margin:20px auto;
- border:2px solid #d4a536;
-}
-.square{
- aspect-ratio:1;
- display:flex;
- align-items:center;
- justify-content:center;
- font-size:clamp(20px,7vw,32px);
-}
-.light{background:#e6d5ad;color:#111}
-.dark{background:#72542f;color:white}
-.selected{outline:3px solid #ffe16b;outline-offset:-3px}
-#status{color:#f1cb69;margin:15px}
-footer{
- text-align:center;
- color:#777;
- padding:25px;
- font-size:12px;
-}
+body{margin:0;background:#080808;color:white;font-family:Arial;text-align:center}
+header{padding:15px;color:#f5c451;font-size:25px;font-weight:bold}
+button{border:0;border-radius:9px;padding:12px;background:#d8ad43;color:#111;font-weight:bold;margin:5px}
+select{padding:10px;background:#222;color:white;border:1px solid gold;border-radius:8px}
+#setup{padding:15px}
+#board{width:min(94vw,430px);aspect-ratio:1;margin:12px auto;background:#eee;border:5px solid #bd9238;display:grid;grid-template-columns:repeat(15,1fr);grid-template-rows:repeat(15,1fr);position:relative}
+.cell{border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:clamp(8px,2.7vw,15px);color:#111}
+.red{background:#e84a4a}.green{background:#43b96a}.yellow{background:#f1c94b}.blue{background:#438de0}
+.home{border:2px solid white;border-radius:10px;margin:2px}
+.path{background:white}
+.safe{background:#f4d47d}
+.token{font-size:clamp(13px,4vw,22px);cursor:pointer}
+#dice{font-size:65px;margin:8px}
+#status{color:#f5c451;min-height:25px}
+#emojis button{font-size:23px;padding:7px;background:#222;color:white}
+#emojiMsg{color:#f5c451;min-height:22px}
+.hidden{display:none}
 </style>
 </head>
-
 <body>
+<header>👑 HABESHA LUDO</header>
 
-<header>
- <div class="logo">👑 HABESHA GAMES</div>
- <div class="subtitle">PLAY • COMPETE • ENJOY</div>
-</header>
-
-<div class="balance">
- 🪙 Demo Coins: <span id="coins">1000</span>
+<div id="setup">
+<h3>Choose Players</h3>
+<select id="players">
+<option value="2">2 Players</option>
+<option value="3">3 Players</option>
+<option value="4" selected>4 Players</option>
+</select>
+<br>
+<button onclick="startGame()">START GAME</button>
 </div>
 
-<h2>CHOOSE YOUR GAME</h2>
-
-<div class="games">
- <div class="card">
-  <div class="icon">♟️</div>
-  <h3>CHESS</h3>
-  <p>Strategy game</p>
-  <button onclick="openChess()">PLAY</button>
- </div>
-
- <div class="card">
-  <div class="icon">⭕</div>
-  <h3>TIC-TAC-TOE</h3>
-  <p>Two player game</p>
-  <button onclick="openTic()">PLAY</button>
- </div>
-
- <div class="card">
-  <div class="icon">🎲</div>
-  <h3>LUDO</h3>
-  <p>2–4 players</p>
-  <button onclick="openLudo()">PLAY</button>
- </div>
-
- <div class="card">
-  <div class="icon">🏆</div>
-  <h3>LEADERBOARD</h3>
-  <p>Coming soon</p>
-  <button onclick="alert('Leaderboard coming soon!')">VIEW</button>
- </div>
+<div id="game" class="hidden">
+<div id="status">Red player's turn</div>
+<div id="dice">🎲</div>
+<button onclick="roll()">ROLL DICE</button>
+<div id="board"></div>
+<div id="emojiMsg"></div>
+<div id="emojis">
+<button onclick="emoji('😂')">😂</button>
+<button onclick="emoji('❤️')">❤️</button>
+<button onclick="emoji('👍')">👍</button>
+<button onclick="emoji('👏')">👏</button>
+<button onclick="emoji('😎')">😎</button>
+<button onclick="emoji('🔥')">🔥</button>
 </div>
-
-<div id="gameArea">
- <button class="back" onclick="home()">← BACK</button>
- <h2 id="gameTitle"></h2>
- <div id="status"></div>
- <div id="gameContent"></div>
+<button onclick="location.reload()">NEW GAME</button>
 </div>
-
-<footer>
- HABESHA GAMES © 2026
-</footer>
 
 <script>
-let coins=1000;
-let ticTurn="X";
-let ticBoard=["","","","","","","","",""];
-let ticOver=false;
-let chessSelected=null;
-let diceValue=0;
-let ludoPosition=0;
+const colors=['red','green','yellow','blue'];
+const names=['Red','Green','Yellow','Blue'];
+const symbols=['🔴','🟢','🟡','🔵'];
+let count=4,turn=0,dice=0,canMove=false;
+let pawns=[],positions=[];
+let path=[];
 
-function openGame(title){
- document.querySelector(".games").style.display="none";
- document.querySelector("h2").style.display="none";
- document.getElementById("gameArea").style.display="block";
- document.getElementById("gameTitle").innerText=title;
+function makePath(){
+let p=[];
+for(let c=1;c<=5;c++)p.push([6,c]);
+p.push([5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],[0,8]);
+for(let r=1;r<=5;r++)p.push([r,8]);
+p.push([6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],[8,14]);
+for(let c=13;c>=9;c--)p.push([8,c]);
+p.push([9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[14,7],[14,6]);
+for(let r=13;r>=9;r--)p.push([r,6]);
+p.push([8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0],[6,0]);
+return p;
 }
-
-function home(){
- document.querySelector(".games").style.display="grid";
- document.querySelector("h2").style.display="block";
- document.getElementById("gameArea").style.display="none";
+function startGame(){
+count=+document.getElementById('players').value;
+document.getElementById('setup').classList.add('hidden');
+document.getElementById('game').classList.remove('hidden');
+path=makePath();
+pawns=Array.from({length:count},()=>[-1,-1,-1,-1]);
+draw();
 }
-
-function openTic(){
- openGame("TIC-TAC-TOE");
- ticTurn="X";
- ticBoard=["","","","","","","","",""];
- ticOver=false;
- drawTic();
+function draw(){
+let b=document.getElementById('board');
+b.innerHTML='';
+for(let r=0;r<15;r++)for(let c=0;c<15;c++){
+let d=document.createElement('div');d.className='cell';
+if(r<6&&c<6)d.classList.add('red','home');
+else if(r<6&&c>8)d.classList.add('green','home');
+else if(r>8&&c>8)d.classList.add('yellow','home');
+else if(r>8&&c<6)d.classList.add('blue','home');
+else if(path.some(x=>x[0]===r&&x[1]===c))d.classList.add('path');
+if((r===6&&c===1)||(r===1&&c===8)||(r===8&&c===13)||(r===13&&c===6))d.classList.add('safe');
+b.appendChild(d);
 }
-
-function drawTic(){
- let html='<div id="board">';
- ticBoard.forEach((v,i)=>{
- html+=`<div class="cell" onclick="ticMove(${i})">${v}</div>`;
- });
- html+='</div><button onclick="openTic()">RESTART</button>';
- document.getElementById("gameContent").innerHTML=html;
- document.getElementById("status").innerText="Player "+ticTurn+" turn";
+let cells=b.children;
+for(let pl=0;pl<count;pl++){
+for(let i=0;i<4;i++){
+let pos=pawns[pl][i];
+let idx=pos<0?homeCell(pl,i):path[pos%path.length];
+let cell=pos<0?cells[idx[0]*15+idx[1]]:cells[idx[0]*15+idx[1]];
+let t=document.createElement('span');
+t.className='token';
+t.textContent=symbols[pl];
+t.onclick=()=>move(pl,i);
+cell.appendChild(t);
 }
-
-function ticMove(i){
- if(ticBoard[i]||ticOver)return;
- ticBoard[i]=ticTurn;
- let wins=[
- [0,1,2],[3,4,5],[6,7,8],
- [0,3,6],[1,4,7],[2,5,8],
- [0,4,8],[2,4,6]
- ];
- let winner=wins.some(w=>w.every(x=>ticBoard[x]===ticTurn));
- if(winner){
- ticOver=true;
- drawTic();
- document.getElementById("status").innerText="🎉 Player "+ticTurn+" wins!";
- return;
- }
- if(ticBoard.every(x=>x)){
- ticOver=true;
- drawTic();
- document.getElementById("status").innerText="It's a draw!";
- return;
- }
- ticTurn=ticTurn==="X"?"O":"X";
- drawTic();
 }
-
-function openChess(){
- openGame("CHESS");
- chessSelected=null;
- let pieces=[
- "♜","♞","♝","♛","♚","♝","♞","♜",
- "♟","♟","♟","♟","♟","♟","♟","♟",
- "","","","","","","","",
- "","","","","","","","",
- "","","","","","","","",
- "","","","","","","","",
- "♙","♙","♙","♙","♙","♙","♙","♙",
- "♖","♘","♗","♕","♔","♗","♘","♖"
- ];
- let html='<div id="chessBoard">';
- pieces.forEach((p,i)=>{
- let row=Math.floor(i/8),col=i%8;
- let color=(row+col)%2===0?"light":"dark";
- html+=`<div class="square ${color}" id="sq${i}" onclick="chessTap(${i})">${p}</div>`;
- });
- html+='</div><p>Tap a piece, then tap another square.</p>';
- document.getElementById("gameContent").innerHTML=html;
- document.getElementById("status").innerText="Chess board demo";
+document.getElementById('status').textContent=names[turn]+" player's turn"+(canMove?" — choose a pawn":"");
 }
-
-function chessTap(i){
- let sq=document.getElementById("sq"+i);
- if(chessSelected===null){
- chessSelected=i;
- sq.classList.add("selected");
- }else{
- let first=document.getElementById("sq"+chessSelected);
- sq.innerText=first.innerText;
- first.innerText="";
- first.classList.remove("selected");
- chessSelected=null;
- }
+function homeCell(pl,i){
+let spots=[
+[[1,1],[1,4],[4,1],[4,4]],
+[[1,10],[1,13],[4,10],[4,13]],
+[[10,10],[10,13],[13,10],[13,13]],
+[[10,1],[10,4],[13,1],[13,4]]
+];
+return spots[pl][i];
 }
-
-function openLudo(){
- openGame("LUDO");
- diceValue=0;
- ludoPosition=0;
- drawLudo();
+function roll(){
+if(canMove)return;
+dice=Math.floor(Math.random()*6)+1;
+document.getElementById('dice').textContent=['⚀','⚁','⚂','⚃','⚄','⚅'][dice-1];
+canMove=true;
+draw();
+if(dice!==6&&pawns[turn].every(x=>x===-1)){
+canMove=false;nextTurn();
 }
-
-function drawLudo(){
- document.getElementById("gameContent").innerHTML=`
- <div style="font-size:65px">🎲</div>
- <h3>Dice: ${diceValue||"?"}</h3>
- <p>Your token position: ${ludoPosition}</p>
- <button onclick="rollDice()">ROLL DICE</button>
- <button onclick="openLudo()" style="background:#444;color:white">RESTART</button>
- `;
- document.getElementById("status").innerText="Ludo demo";
 }
-
-function rollDice(){
- diceValue=Math.floor(Math.random()*6)+1;
- ludoPosition+=diceValue;
- if(ludoPosition>=30){
- ludoPosition=30;
- document.getElementById("status").innerText="🏆 You reached the finish!";
- }else{
- document.getElementById("status").innerText="You rolled "+diceValue;
- }
- drawLudo();
+function move(pl,i){
+if(!canMove||pl!==turn)return;
+let old=pawns[pl][i];
+if(old===-1&&dice!==6)return;
+let next=old===-1?0:old+dice;
+if(next>=path.length){pawns[pl][i]=path.length;document.getElementById('status').textContent=names[pl]+" pawn finished!";}
+else pawns[pl][i]=next;
+canMove=false;
+if(dice!==6)nextTurn();
+draw();
 }
+function nextTurn(){turn=(turn+1)%count;draw();}
+function emoji(e){document.getElementById('emojiMsg').textContent=names[turn]+": "+e;}
 </script>
-
 </body>
 </html>
