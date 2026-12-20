@@ -2,96 +2,309 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Habesha Games</title>
+
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#101522;color:white;
+ margin:0;
+ background:#090909;
+ color:white;
  font-family:Arial,sans-serif;
 }
 header{
- padding:22px;background:#1b2638;
- text-align:center;font-size:25px;
- font-weight:bold;color:#ffc94d;
+ background:#151515;
+ padding:22px 12px;
+ text-align:center;
+ border-bottom:2px solid #d6a637;
 }
-.hero{text-align:center;padding:35px 15px}
-.hero h1{font-size:32px}
-.hero p{color:#aab5c5}
+.logo{
+ color:#e9bb52;
+ font-size:28px;
+ font-weight:bold;
+}
+.subtitle{color:#aaa;font-size:12px;margin-top:7px}
+.balance{
+ margin:18px;
+ padding:16px;
+ background:#191919;
+ border:1px solid #b68a2d;
+ border-radius:12px;
+ text-align:center;
+ color:#f4cc69;
+ font-size:18px;
+}
+h2{text-align:center;color:#e9bb52}
 .games{
- display:grid;grid-template-columns:1fr;
- gap:18px;padding:18px;max-width:650px;margin:auto;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:14px;
+ padding:15px;
 }
 .card{
- background:#202d42;border-radius:20px;
- padding:25px;text-align:center;
- border:1px solid #39475e;
-}
-.icon{font-size:65px}
-.card h2{margin:12px}
-.card p{color:#b9c4d4}
-button{
- background:#ffc94d;color:#172033;
- border:0;padding:13px 25px;
- border-radius:12px;font-size:16px;
- font-weight:bold;cursor:pointer;
-}
-.wallet{
- margin:20px;padding:20px;
- background:#202d42;border-radius:18px;
+ background:#191919;
+ border:1px solid #795d25;
+ border-radius:14px;
+ padding:22px 10px;
  text-align:center;
 }
-footer{text-align:center;padding:30px;color:#aab5c5}
+.icon{font-size:43px}
+.card h3{color:#f0c65e}
+button{
+ background:#d4a536;
+ border:0;
+ color:#111;
+ font-weight:bold;
+ padding:13px 18px;
+ border-radius:9px;
+ cursor:pointer;
+}
+.card button{width:100%}
+#gameArea{
+ display:none;
+ margin:15px;
+ padding:18px;
+ background:#171717;
+ border:1px solid #d4a536;
+ border-radius:14px;
+ text-align:center;
+}
+.back{
+ background:#333;
+ color:white;
+ margin-bottom:15px;
+}
+#board{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ max-width:300px;
+ margin:20px auto;
+ gap:5px;
+}
+.cell{
+ height:90px;
+ background:#292929;
+ border:1px solid #b68a2d;
+ border-radius:8px;
+ color:#eac45e;
+ font-size:38px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+#chessBoard{
+ display:grid;
+ grid-template-columns:repeat(8,1fr);
+ max-width:360px;
+ margin:20px auto;
+ border:2px solid #d4a536;
+}
+.square{
+ aspect-ratio:1;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:clamp(20px,7vw,32px);
+}
+.light{background:#e6d5ad;color:#111}
+.dark{background:#72542f;color:white}
+.selected{outline:3px solid #ffe16b;outline-offset:-3px}
+#status{color:#f1cb69;margin:15px}
+footer{
+ text-align:center;
+ color:#777;
+ padding:25px;
+ font-size:12px;
+}
 </style>
 </head>
+
 <body>
 
-<header>🇪🇹 HABESHA GAMES</header>
+<header>
+ <div class="logo">👑 HABESHA GAMES</div>
+ <div class="subtitle">PLAY • COMPETE • ENJOY</div>
+</header>
 
-<section class="hero">
-<h1>Welcome to Habesha Games</h1>
-<p>Play • Compete • Enjoy</p>
-</section>
-
-<div class="wallet">
-<h2>🪙 Your Coins</h2>
-<h1 id="coins">1000</h1>
-<p>Demo coins</p>
+<div class="balance">
+ 🪙 Demo Coins: <span id="coins">1000</span>
 </div>
 
-<section class="games">
+<h2>CHOOSE YOUR GAME</h2>
 
-<div class="card">
-<div class="icon">🎲</div>
-<h2>LUDO</h2>
-<p>Play Ludo and enjoy with friends.</p>
-<button onclick="play('Ludo')">PLAY NOW</button>
+<div class="games">
+ <div class="card">
+  <div class="icon">♟️</div>
+  <h3>CHESS</h3>
+  <p>Strategy game</p>
+  <button onclick="openChess()">PLAY</button>
+ </div>
+
+ <div class="card">
+  <div class="icon">⭕</div>
+  <h3>TIC-TAC-TOE</h3>
+  <p>Two player game</p>
+  <button onclick="openTic()">PLAY</button>
+ </div>
+
+ <div class="card">
+  <div class="icon">🎲</div>
+  <h3>LUDO</h3>
+  <p>2–4 players</p>
+  <button onclick="openLudo()">PLAY</button>
+ </div>
+
+ <div class="card">
+  <div class="icon">🏆</div>
+  <h3>LEADERBOARD</h3>
+  <p>Coming soon</p>
+  <button onclick="alert('Leaderboard coming soon!')">VIEW</button>
+ </div>
 </div>
 
-<div class="card">
-<div class="icon">🃏</div>
-<h2>KONKOUR</h2>
-<p>Enjoy the Ethiopian card game.</p>
-<button onclick="play('Konkour')">PLAY NOW</button>
+<div id="gameArea">
+ <button class="back" onclick="home()">← BACK</button>
+ <h2 id="gameTitle"></h2>
+ <div id="status"></div>
+ <div id="gameContent"></div>
 </div>
-
-<div class="card">
-<div class="icon">🟡</div>
-<h2>BINGO</h2>
-<p>Play Bingo and test your luck.</p>
-<button onclick="play('Bingo')">PLAY NOW</button>
-</div>
-
-</section>
 
 <footer>
-Habesha Games 🇪🇹<br>
-Your Gaming World
+ HABESHA GAMES © 2026
 </footer>
 
 <script>
-function play(game){
- alert(game+" is coming soon!");
+let coins=1000;
+let ticTurn="X";
+let ticBoard=["","","","","","","","",""];
+let ticOver=false;
+let chessSelected=null;
+let diceValue=0;
+let ludoPosition=0;
+
+function openGame(title){
+ document.querySelector(".games").style.display="none";
+ document.querySelector("h2").style.display="none";
+ document.getElementById("gameArea").style.display="block";
+ document.getElementById("gameTitle").innerText=title;
+}
+
+function home(){
+ document.querySelector(".games").style.display="grid";
+ document.querySelector("h2").style.display="block";
+ document.getElementById("gameArea").style.display="none";
+}
+
+function openTic(){
+ openGame("TIC-TAC-TOE");
+ ticTurn="X";
+ ticBoard=["","","","","","","","",""];
+ ticOver=false;
+ drawTic();
+}
+
+function drawTic(){
+ let html='<div id="board">';
+ ticBoard.forEach((v,i)=>{
+ html+=`<div class="cell" onclick="ticMove(${i})">${v}</div>`;
+ });
+ html+='</div><button onclick="openTic()">RESTART</button>';
+ document.getElementById("gameContent").innerHTML=html;
+ document.getElementById("status").innerText="Player "+ticTurn+" turn";
+}
+
+function ticMove(i){
+ if(ticBoard[i]||ticOver)return;
+ ticBoard[i]=ticTurn;
+ let wins=[
+ [0,1,2],[3,4,5],[6,7,8],
+ [0,3,6],[1,4,7],[2,5,8],
+ [0,4,8],[2,4,6]
+ ];
+ let winner=wins.some(w=>w.every(x=>ticBoard[x]===ticTurn));
+ if(winner){
+ ticOver=true;
+ drawTic();
+ document.getElementById("status").innerText="🎉 Player "+ticTurn+" wins!";
+ return;
+ }
+ if(ticBoard.every(x=>x)){
+ ticOver=true;
+ drawTic();
+ document.getElementById("status").innerText="It's a draw!";
+ return;
+ }
+ ticTurn=ticTurn==="X"?"O":"X";
+ drawTic();
+}
+
+function openChess(){
+ openGame("CHESS");
+ chessSelected=null;
+ let pieces=[
+ "♜","♞","♝","♛","♚","♝","♞","♜",
+ "♟","♟","♟","♟","♟","♟","♟","♟",
+ "","","","","","","","",
+ "","","","","","","","",
+ "","","","","","","","",
+ "","","","","","","","",
+ "♙","♙","♙","♙","♙","♙","♙","♙",
+ "♖","♘","♗","♕","♔","♗","♘","♖"
+ ];
+ let html='<div id="chessBoard">';
+ pieces.forEach((p,i)=>{
+ let row=Math.floor(i/8),col=i%8;
+ let color=(row+col)%2===0?"light":"dark";
+ html+=`<div class="square ${color}" id="sq${i}" onclick="chessTap(${i})">${p}</div>`;
+ });
+ html+='</div><p>Tap a piece, then tap another square.</p>';
+ document.getElementById("gameContent").innerHTML=html;
+ document.getElementById("status").innerText="Chess board demo";
+}
+
+function chessTap(i){
+ let sq=document.getElementById("sq"+i);
+ if(chessSelected===null){
+ chessSelected=i;
+ sq.classList.add("selected");
+ }else{
+ let first=document.getElementById("sq"+chessSelected);
+ sq.innerText=first.innerText;
+ first.innerText="";
+ first.classList.remove("selected");
+ chessSelected=null;
+ }
+}
+
+function openLudo(){
+ openGame("LUDO");
+ diceValue=0;
+ ludoPosition=0;
+ drawLudo();
+}
+
+function drawLudo(){
+ document.getElementById("gameContent").innerHTML=`
+ <div style="font-size:65px">🎲</div>
+ <h3>Dice: ${diceValue||"?"}</h3>
+ <p>Your token position: ${ludoPosition}</p>
+ <button onclick="rollDice()">ROLL DICE</button>
+ <button onclick="openLudo()" style="background:#444;color:white">RESTART</button>
+ `;
+ document.getElementById("status").innerText="Ludo demo";
+}
+
+function rollDice(){
+ diceValue=Math.floor(Math.random()*6)+1;
+ ludoPosition+=diceValue;
+ if(ludoPosition>=30){
+ ludoPosition=30;
+ document.getElementById("status").innerText="🏆 You reached the finish!";
+ }else{
+ document.getElementById("status").innerText="You rolled "+diceValue;
+ }
+ drawLudo();
 }
 </script>
 
